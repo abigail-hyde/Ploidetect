@@ -980,6 +980,9 @@ ploidetect_cna_sc <- function(all_data, segmented_data, tp, ploidy, maxpeak, ver
   reduced_mappings[, segment_depth := median(corrected_depth), by = list(chr, segment)]
     
   iterations <- unique(round(unaltered/2^(1:ceiling(log2(unaltered)))))
+  if(length(iterations) > 0 && iterations[1] == 0){
+    iterations <- iterations[-1]
+  }
   if(!all(c(1, 2) %in% iterations)){
     iterations <- c(iterations[1:min(which(iterations == 1) - 1)], 2, 1)
   }
